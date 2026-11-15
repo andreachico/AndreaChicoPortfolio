@@ -8,18 +8,18 @@ const skillCategories = [
   },
   {
     title: "Backend & Frameworks",
-    skills: ["REST APIs", "GraphQL", "PHP Symfony", "Node.js", "Go", "Python"],
+    skills: ["REST APIs", "GraphQL", "PHP Symfony", "Node.js", "Go", "Python", "Prisma"],
   },
   {
     title: "Tools & Platforms",
     skills: [
       "Git", "GitLab", "GitHub", "CI/CD", "Docker", "npm", "Webpack", "Vite",
-      "AWS", "Camunda (BPMN/DMN)", "Formsflow.ai",
+      "AWS", "Camunda (BPMN/DMN)", "Formsflow.ai", "Shopify",
     ],
   },
   {
     title: "Testing & QA",
-    skills: ["Playwright", "Jest", "Postman", "Insomnia"],
+    skills: ["Playwright", "Jest", "Vitest", "Postman", "Insomnia"],
   },
   {
     title: "Design & Collaboration",

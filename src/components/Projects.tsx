@@ -37,6 +37,13 @@ const projects: Project[] = [
     tags: ["Go", "PostgreSQL", "Next.js", "TypeScript", "Docker"],
     github: "https://github.com/andreachico/go-expense-tracker",
   },
+  {
+    name: "StockPilot",
+    description:
+      "An internal inventory tool for The Candle Studio's Shopify store. A back-office app to watch stock levels, restock after deliveries, set low-stock alerts, and see a running history of every change — syncing with Shopify via the GraphQL Admin API and webhooks.",
+    tags: ["React Router 7", "TypeScript", "Shopify", "GraphQL", "Prisma"],
+    github: "https://github.com/andreachico/stockpilot",
+  },
 ];
 
 const Projects = () => {

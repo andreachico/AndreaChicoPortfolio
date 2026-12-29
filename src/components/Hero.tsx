@@ -49,7 +49,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="relative flex-shrink-0">
+          <div className="relative mt-12 flex-shrink-0 self-center md:mt-0 md:self-auto">
             <div className="rounded-3xl border border-border bg-card/80 p-3 shadow-2xl shadow-black/30">
               <div className="w-48 h-48 md:w-72 md:h-72 rounded-2xl overflow-hidden">
                 <img

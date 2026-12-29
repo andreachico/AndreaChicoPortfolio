@@ -6,39 +6,39 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 215 28% 17%;
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 215 28% 17%;
+    --card: 222 36% 11%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 28% 17%;
+    --popover: 222 36% 11%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 164 83% 44%;
+    --primary-foreground: 222 47% 7%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 215 28% 17%;
+    --secondary: 220 30% 16%;
+    --secondary-foreground: 210 40% 96%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 220 29% 14%;
+    --muted-foreground: 215 17% 66%;
 
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 190 85% 50%;
+    --accent-foreground: 222 47% 7%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 210 40% 96%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --border: 218 28% 22%;
+    --input: 218 28% 22%;
+    --ring: 164 83% 44%;
 
     --radius: 0.5rem;
 
-    --heading: 222 47% 11%;
-    --text: 215 25% 27%;
-    --text-muted: 215 16% 47%;
+    --heading: 210 40% 98%;
+    --text: 215 20% 79%;
+    --text-muted: 217 15% 62%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -55,14 +55,55 @@
   * {
     @apply border-border;
   }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
   }
+  main > section.section-reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+  main > section.section-reveal.section-hidden-above {
+    transform: translateY(-1.5rem);
+  }
+  main > section.section-reveal.section-hidden-below {
+    transform: translateY(1.5rem);
+  }
+  main > section.section-reveal.section-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    background:
+      radial-gradient(ellipse at 75% 4%, hsl(190 85% 50% / 0.1), transparent 30rem),
+      radial-gradient(ellipse at 4% 32%, hsl(164 83% 44% / 0.06), transparent 34rem),
+      hsl(var(--background));
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
     color: hsl(var(--heading));
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  main > section.section-reveal,
+  main > section.section-reveal.section-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+::selection {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
 }

@@ -48,23 +48,36 @@ const projects: Project[] = [
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-20 px-6 bg-card">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-2xl font-bold tracking-tight mb-12">Projects</h2>
+    <section
+      id="projects"
+      className="min-h-[calc(100svh-4rem)] scroll-mt-16 flex items-center border-y border-border/60 bg-card/60 px-6 py-16"
+    >
+      <div className="w-full max-w-5xl mx-auto">
+        <div className="flex items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="font-mono text-sm text-primary mb-2">01 / selected work</p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Projects</h2>
+          </div>
+          <p className="hidden sm:block font-mono text-xs text-text-muted">
+            {projects.length.toString().padStart(2, "0")} repositories
+          </p>
+        </div>
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project) => (
             <div
               key={project.name}
-              className="group border border-border rounded-lg p-6 bg-background hover:-translate-y-1 hover:shadow-md transition-all duration-200"
+              className="group border border-border rounded-xl p-6 bg-background/80 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300"
             >
               <div className="flex items-start justify-between mb-3">
-                <h3 className="text-lg font-semibold">{project.name}</h3>
+                <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                  {project.name}
+                </h3>
                 <div className="flex items-center gap-2">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-text-muted hover:text-heading transition-colors"
+                    className="rounded-md p-2 text-text-muted hover:bg-muted hover:text-primary transition-colors"
                     aria-label={`${project.name} GitHub`}
                   >
                     <Github size={18} />
@@ -74,7 +87,7 @@ const Projects = () => {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-text-muted hover:text-heading transition-colors"
+                      className="rounded-md p-2 text-text-muted hover:bg-muted hover:text-primary transition-colors"
                       aria-label={`${project.name} live`}
                     >
                       <ExternalLink size={18} />
@@ -89,7 +102,7 @@ const Projects = () => {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-mono text-xs px-2 py-1 rounded bg-muted text-text-muted"
+                    className="font-mono text-xs px-2 py-1 rounded border border-border/80 bg-muted/70 text-text-muted"
                   >
                     {tag}
                   </span>

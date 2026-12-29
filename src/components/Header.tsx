@@ -33,10 +33,10 @@ const Header = () => {
 
 	return (
 		<header
-			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+			className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl transition-all duration-200 ${
 				scrolled
-					? "bg-card/90 backdrop-blur-md border-b border-border shadow-sm"
-					: "bg-transparent"
+					? "bg-background/95 border-border shadow-lg shadow-black/10"
+					: "bg-background/75 border-border/60"
 			}`}
 		>
 			<div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -53,7 +53,7 @@ const Header = () => {
 							key={link.href}
 							href={link.href}
 							onClick={(e) => handleNavClick(e, link.href)}
-							className="text-sm font-medium text-text-muted hover:text-heading transition-colors duration-200"
+							className="text-sm font-medium text-text-muted hover:text-primary transition-colors duration-200"
 						>
 							{link.label}
 						</a>
@@ -61,7 +61,7 @@ const Header = () => {
 				</nav>
 
 				<button
-					className="md:hidden text-heading"
+					className="md:hidden text-text-body hover:text-primary transition-colors"
 					onClick={() => setMobileOpen(!mobileOpen)}
 					aria-label="Toggle menu"
 				>
@@ -76,7 +76,7 @@ const Header = () => {
 							key={link.href}
 							href={link.href}
 							onClick={(e) => handleNavClick(e, link.href)}
-							className="block py-2 text-sm font-medium text-text-muted hover:text-heading transition-colors"
+							className="block py-2 text-sm font-medium text-text-muted hover:text-primary transition-colors"
 						>
 							{link.label}
 						</a>
